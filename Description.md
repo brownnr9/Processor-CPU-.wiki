@@ -26,9 +26,11 @@ The things I need to learn and utilize are the following:
 * Built in memory on Quartus
 
 1. Implement the built in memory and instantiate it in the top level
-2. Built the Finite State Machine (FSM)
-3. Implement the fetch state
-4. Implement decode state for Register-Register Arithmetic Instructions
-5. Implement execute state for Register-Register Arithmetic Instructions
-6. Implement write-back state for Register-Register Arithmetic Instructions
-7. Repeat 4-6 for all instruction types
+2. Build and instantiate single cycle registers in the top level
+3. Build and instantiate combinational ALU in the top level
+4. Build the Finite State Machine (FSM)
+5. Implement the fetch state
+6. Implement decode state for Register-Register Arithmetic Instructions
+7. Implement execute state for Register-Register Arithmetic Instructions
+8. Implement write-back state for Register-Register Arithmetic Instructions
+9. Repeat 6-8 for all instruction types
