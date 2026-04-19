@@ -1,5 +1,5 @@
 ### Objective
-The objective of this project is to build a computer architecture on a Field-Programmable Gate Array (FPGA). It will execute using the [Tiny RISC-V Instruction Set Architecture (ISA)](https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-tinyrv-isa.txt). 
+The objective of this project is to build a computer architecture on a Field-Programmable Gate Array (FPGA). It will execute using the [Tiny RISC-V Instruction Set Architecture (ISA)](https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-tinyrv-isa.txt). The finished project will be a programable Central Processing Unit (CPU) that executes a variety of instructions.
 
 ### Features
 + Included
