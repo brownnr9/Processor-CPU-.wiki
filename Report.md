@@ -99,7 +99,7 @@ base = exp(base,power);
 int exp(int base, int power)
 {
 	int output = base;
-	power = power - 1;
+	power = power - 2;
 	while(power >= 0)
 	{
 		output = base * base;
@@ -134,7 +134,7 @@ exp:
 	sw t1, 1(s1)
 
 	addi t0, a0, 0 # temp = base
-	addi a1, a1 -1
+	addi a1, a1 -2
 	exp_loop: #while(exp >=0) { base *= base; exp--;}
 		mul a0, a0, t0
 		addi a1, a1, -1
@@ -177,7 +177,7 @@ END;
 Results 
 | Switches | Register | Decimal |
 | ----- | ------ | ----- |
-| 00000 |   0000001000  | 16 |
+| 00000 |   0000000100  | 8 |
 | 00001 |   0000000011  | 3 |
 | 00010 |   0000001010  | 10 |
 | 00011 |   0000000000  | 0 | 
