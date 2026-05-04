@@ -49,13 +49,14 @@ The decode state identifies the instruction using the opcode (the first 7 bits o
 * Identifies memory address if a memory instruction is called
 
 ### Execute
-The execute state does the task identified in the decode state. For most instructions that means feeding the alu control signal and a combination of register values and constants into the alu module. 
+The execute state does the task identified in the decode state. For most instructions that means feeding the alu the control signal and a combination of register values and constants into the alu module. 
 
 ### Write Back
 The write back state writes the result of the instruction to the destination (register or memory location). Then it increments the PC to the next instruction's memory address. 
 
 ## Result
 The result is a functional central processing unit (CPU) that can execute programs. Instructions are entered into Memory.mif in hexadecimal form
+### Example .mif file
 ```
 WIDTH=32;
 DEPTH=1024;
@@ -65,8 +66,8 @@ DATA_RADIX=HEX;
 
 CONTENT
 BEGIN
-    0   :   1f400493; -- li s1, 500
-    1   :   00200293; -- li t0, 2
+    0   :   1f400493;
+    1   :   00200293;
     
     [2..1023]  :   00000000;
 END;
