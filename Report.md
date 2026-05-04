@@ -132,7 +132,7 @@ addi a0, t0, 0
 addi a1, t1, 0
 jal exp
 
-addi t0, a0, 0 # a = exp(a,b)
+addi t0, a0, 0 		# a = exp(a,b)
 
 j end
 
