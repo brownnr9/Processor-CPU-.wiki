@@ -16,6 +16,7 @@ Computer architecture is how each component (ALU, memory, registers, etc.) are d
 
 ### FPGA
 A Field-Programmable Gate Array (FPGA) is a reprogrammable integrated circuit. The circuit is designed using hardware description language (HDL).
+![image of a FPGA](https://www.intel.com/content/dam/developer/articles/technical/fpga-academic-boards/terasic-de1-soc-kit-rwd.png)
 
 
 ## Design
@@ -23,13 +24,19 @@ To create an operating computer architecture I modeled the Risc-V architecture a
 
 ## Sub architectures
 ### ALU 
-Responsible for calculating arithmetic and logical operations.
+Responsible for calculating arithmetic and logical operations.  
+<img width="598" height="356" alt="Blank diagram" src="https://github.com/user-attachments/assets/2a4c0de8-33c2-4c35-866b-11e7e29af925" />
+
 
 ### Memory
-Random access memory (RAM) is responsible for holding the instructions and storing data. In this design the memory requires 2 cycles to fetch the data after an address is input. This design's memory can hold 1024 words, each 32-bits.
+Random access memory (RAM) is responsible for holding the instructions and storing data. In this design the memory requires 2 cycles to fetch the data after an address is input. This design's memory can hold 1024 words, each 32-bits.  
+<img width="604" height="347" alt="Blank diagram (1)" src="https://github.com/user-attachments/assets/fd1a0d54-fcae-41cf-8df5-83e1d14acb67" />
 
 ### Registers
-Registers are responsible for storing data that is immediately accessed. Registers are single cycle access but are limited because they are more expensive to fabricate then memory. This design has 32 32-bit registers.
+Registers are responsible for storing data that is immediately accessed. Registers are single cycle access but are limited because they are more expensive to fabricate then memory. This design has 32 32-bit registers.  
+<img width="585" height="346" alt="Blank diagram (3)" src="https://github.com/user-attachments/assets/fddd1d31-c3ab-4337-8de2-f290dc858480" />
+
+
 
 ## Control Unit
 The control unit is the central part of the processor. It is responsible for connecting the sub architectures. In this design it is implemented as a finite state machine (FSM). The states are
