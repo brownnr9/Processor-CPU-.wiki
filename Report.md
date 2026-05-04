@@ -123,10 +123,10 @@ int exp(int base, int power)
 
 This program is translated to assembly code before a compiler turns it into code the computer can understand. The assembly language I used is Risc-V and I used the compiler [Rars](https://github.com/thethirdone/rars). 
 ```
-li s1, 500 # start writing memory at address 500
-li t0, 2 #a=2
-li t1, 3 #b=3
-li t2, 10 #c=10
+li s1, 500 		# start writing memory at address 500
+li t0, 2 		#a=2
+li t1, 3 		#b=3
+li t2, 10 		#c=10
 
 addi a0, t0, 0
 addi a1, t1, 0
@@ -143,9 +143,9 @@ exp:
 	sw t0, 0(s1)
 	sw t1, 1(s1)
 
-	addi t0, a0, 0 # temp = base
+	addi t0, a0, 0 		# temp = base
 	addi a1, a1 -2
-	exp_loop: #while(exp >=0) { base *= base; exp--;}
+	exp_loop: 		#while(exp >=0) { base *= base; exp--;}
 		mul a0, a0, t0
 		addi a1, a1, -1
 		bge a1, zero, exp_loop
