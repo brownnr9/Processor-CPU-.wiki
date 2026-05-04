@@ -96,12 +96,14 @@ This program implements an exponent calculator method. The benchmark tests
 
 C- code
 ```
-int base = 2;
-int power = 3;
-int num = 10;
+int main(void)
+{
+	int base = 2;
+	int power = 3;
+	int num = 10;
 
-base = exp(base,power);
-
+	base = exp(base,power);
+}
 
 
 int exp(int base, int power)
