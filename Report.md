@@ -100,91 +100,75 @@ This program implements an exponent calculator method. The benchmark tests
 
 C- code
 ```
-int main(void)
-{
-	int base = 2;
-	int power = 3;
-	int num = 10;
+int base = 2;
+int power = 3;
 
-	base = exp(base,power);
-}
+// Main execution
+int result = exp(base, power);
 
-
+// Exponent function
 int exp(int base, int power)
 {
-	int output = base;
-	power = power - 2;
-	while(power >= 0)
-	{
-		output = base * base;
-		power = power - 1;
-	}
-	return output;
+    int output = 1;         // Start at 1
+    while(power != 0)       // Loop until power reaches 0
+    {
+        output = output * base;
+        power = power - 1;
+    }
+    return output;
 }
-
-// base = 8, power = 3, num = 10
 ```
 
 This program is translated to assembly code before a compiler turns it into code the computer can understand. The assembly language I used is Risc-V and I used the compiler [Rars](https://github.com/thethirdone/rars). 
 ```
-li s1, 500 		# start writing memory at address 500
-li t0, 2 		#a=2
-li t1, 3 		#b=3
-li t2, 10 		#c=10
+addi t1, x0, 2        # x6 = 2   (base)
+addi t2, x0, 3        # x7 = 3   (exp)
 
-addi a0, t0, 0
-addi a1, t1, 0
-jal exp
+jal  x0, EXP_FUNC     # jump to exponent function
 
-addi t0, a0, 0 		# a = exp(a,b)
-
-j end
+HALT:
+jal  x0, HALT         # infinite loop / halt
 
 
+# EXPONENT FUNCTION
+EXP_FUNC:
+addi t0, x0, 1        # x5 = 1   (result)
+addi x9, x0, 0        # x9 = 0   (counter)
 
-# int square (int n) return n^2
-exp:
-	sw t0, 0(s1)
-	sw t1, 1(s1)
+LOOP:
+beq  x9, t2, DONE     # if counter == exp, finish
 
-	addi t0, a0, 0 		# temp = base
-	addi a1, a1 -2
-	exp_loop: 		#while(exp >=0) { base *= base; exp--;}
-		mul a0, a0, t0
-		addi a1, a1, -1
-		bge a1, zero, exp_loop
+mul  t0, t0, t1       # result *= base
 
-	lw t1, 1(s1)
-	lw t0, 0(s1)
-	jr ra
+addi x9, x9, 1        # counter++
 
-end:
+jal  x0, LOOP         # repeat loop
+
+DONE:
+jal  x0, HALT         # hardcoded return
+
 ```
 
 Finally Rars converts the assembly code into computer code.
 ```
 BEGIN
-    0   :   1f400493; 
-    1   :   00200293;
-    2   :   00300313;
-    3   :   00a00393;
-    4   :   00028513;
-    5   :   00030593;
-    6   :   00c000ef;
-    7   :   00050293;
-    8   :   02c0006f;
-    9   :   0054a023;
-    10  :   0064a0a3;
-    11  :   00050293;
-    12  :   ffe58593;
-    13  :   02550533;
-    14  :   fff58593;
-    15  :   fe05dce3;
-    16  :   0014a303;
-    17  :   0004a283;
-    18  :   00008067;
+-- MAIN PROGRAM --
+0 : 00200313;     -- addi x6, x0, 2 
+1 : 00300393;     -- addi x7, x0, 3 
+2 : 0200006F;     -- jal x0, 32     
+3 : 0000006F;     -- jal x0, 0       
+
+-- EXPONENT FUNCTION (Located at Index 10) --
+10 : 00100293;    -- addi x5, x0, 1   
+11 : 00000493;    -- addi x9, x0, 0   
+12 : 00748863;    -- beq x9, x7, 16   
+13 : 026282B3;    -- mul x5, x5, x6    
+14 : 00148493;    -- addi x9, x9, 1    
+15 : FF5FF06F;    -- jal x0, -12       
+16 : FE5FF06F;    -- jal x0, -28        
+END;
     
-    [19..1023]  :   00000000;
+    [20..1023]  :   00000000;
 END;
 ```
 
@@ -192,13 +176,10 @@ Results
 | Switches | Register | Binary | Decimal |
 | ----- | ------ | ----- | ----- |
 | 00000 | x5 |    0000000100  | 8 |
-| 00001 | x6 |   0000000011  | 3 |
-| 00010 | x7 |   0000001010  | 10 |
+| 00001 | x6 |   0000000010  | 2 |
+| 00010 | x7 |   0000000011  | 3 |
 | 00011 | x8 |    0000000000  | 0 | 
 
-
-
-https://github.com/user-attachments/assets/b3fac8a7-9d3a-4c69-9c90-d740a4c17aab
 
 ### All Registers + All Memory Benchmark
 This benchmark tests every register and activates every memory location
