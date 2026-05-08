@@ -181,6 +181,10 @@ Results
 | 00011 | x8 |    0000000000  | 0 | 
 
 
+https://github.com/user-attachments/assets/f80d82af-1cfa-4193-914a-3c9c24215bc8
+
+
+
 ### All Registers + All Memory Benchmark
 This benchmark tests every register and activates every memory location
 
@@ -446,3 +450,8 @@ Results
 | 00001 | x6 |   0001100100  | 100 |
 | 00010 | x7 |   0111110100 | 500 |
 | 00011 | x8 |    1111111111  | 1023 | 
+
+https://github.com/user-attachments/assets/da115f5e-7c97-4398-91c7-132259899576
+
+
+
