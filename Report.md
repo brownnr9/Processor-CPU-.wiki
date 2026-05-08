@@ -3,6 +3,8 @@
 ## What is this?
 The goal of this project is to create the [Risc-V](https://riscv.org/) computer architecture on a FPGA. I used the [Altera DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) board. The architecture must be able to execute a program.
 
+### [Click to skip to the demonstration](https://github.com/brownnr9/Processor-CPU-/wiki/Report#benchmarks)
+
 ### Known issues
 N/A (as of 5/2/2026)
 
